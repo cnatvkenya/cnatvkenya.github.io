@@ -725,6 +725,247 @@ document.getElementById("updatesText").textContent=
 renderStories();
 setupBroadcast();
 </script>
+/* CNA TV KENYA - AUTOMATIC NEWSROOM */
 
-</body>
+const CNA_SETTINGS = {
+  facebookPage: "https://www.facebook.com/",
+  facebookLive: "",
+  youtubeChannel: "https://www.youtube.com/",
+  youtubeLive: "",
+  youtubeVideoID: ""
+};
+
+const REPOSITORY =
+  "https://api.github.com/repos/TinaOdieny2024/cnatvkenya.github.io/contents/news?ref=main";
+
+const sectionMap = {
+  "Politics": "politicsGrid",
+  "County Focus": "countiesGrid",
+  "Business": "businessGrid",
+  "Explainers": "explainerGrid"
+};
+
+function formatDate(date) {
+  if (!date) return "CNA TV NEWS DESK";
+  const d = new Date(date);
+  if (isNaN(d)) return "CNA TV NEWS DESK";
+  return d.toLocaleDateString("en-KE", {
+    day: "numeric",
+    month: "short",
+    year: "numeric"
+  });
+}
+
+function makeCard(story) {
+  const card = document.createElement("article");
+  card.className = "news-card";
+
+  if (story.image) {
+    const img = document.createElement("img");
+    img.src = story.image;
+    img.alt = story.title || "CNA TV news photograph";
+    img.loading = "lazy";
+    img.onerror = () => img.style.display = "none";
+    card.appendChild(img);
+  }
+
+  const body = document.createElement("div");
+  body.className = "news-body";
+
+  const category = document.createElement("span");
+  category.className = "category";
+  category.textContent = story.category || "GENERAL NEWS";
+
+  const title = document.createElement("h3");
+  title.textContent = story.title || "Untitled story";
+
+  const summary = document.createElement("p");
+  summary.textContent = story.summary || "";
+
+  const meta = document.createElement("div");
+  meta.className = "meta";
+  meta.textContent = formatDate(story.date);
+
+  const button = document.createElement("button");
+  button.className = "read-more";
+  button.textContent = "READ FULL STORY +";
+
+  const full = document.createElement("div");
+  full.className = "full-story";
+  full.style.whiteSpace = "pre-wrap";
+  full.textContent = story.body || "";
+
+  if (story.video) {
+    const video = document.createElement("p");
+    const link = document.createElement("a");
+    link.href = story.video;
+    link.target = "_blank";
+    link.rel = "noopener";
+    link.textContent = "WATCH RELATED VIDEO";
+    link.className = "read-more";
+    video.appendChild(link);
+    full.appendChild(video);
+  }
+
+  button.addEventListener("click", () => {
+    full.classList.toggle("show");
+    button.textContent = full.classList.contains("show")
+      ? "CLOSE STORY −"
+      : "READ FULL STORY +";
+  });
+
+  body.append(category, title, summary, meta, button, full);
+  card.appendChild(body);
+
+  return card;
+}
+
+async function loadNews() {
+  const grids = [
+    "latestGrid",
+    "politicsGrid",
+    "countiesGrid",
+    "businessGrid",
+    "explainerGrid"
+  ];
+
+  grids.forEach(id => {
+    document.getElementById(id).innerHTML = "";
+  });
+
+  try {
+    const response = await fetch(REPOSITORY, {
+      headers: { Accept: "application/vnd.github+json" }
+    });
+
+    if (!response.ok) {
+      throw new Error("Could not retrieve news from GitHub");
+    }
+
+    const files = await response.json();
+
+    const newsFiles = files.filter(file =>
+      file.type === "file" &&
+      /\.(yml|yaml)$/i.test(file.name)
+    );
+
+    const stories = await Promise.all(
+      newsFiles.map(async file => {
+        const result = await fetch(file.download_url);
+        if (!result.ok) return null;
+
+        const text = await result.text();
+        const story = jsyaml.load(text);
+
+        if (!story || typeof story !== "object") return null;
+
+        if (story.image && !/^https?:\/\//i.test(story.image)) {
+          story.image = new URL(
+            story.image.replace(/^\/+/, "") ,
+            window.location.origin + "/"
+          ).href;
+        }
+
+        return story;
+      })
+    );
+
+    const validStories = stories
+      .filter(story => story && story.title)
+      .sort((a, b) =>
+        new Date(b.date || 0) - new Date(a.date || 0)
+      );
+
+    const latestGrid = document.getElementById("latestGrid");
+
+    if (!validStories.length) {
+      latestGrid.textContent = "No published stories yet.";
+      return;
+    }
+
+    validStories.forEach(story => {
+      latestGrid.appendChild(makeCard(story));
+
+      const destination = sectionMap[story.category];
+
+      if (destination) {
+        document.getElementById(destination)
+          .appendChild(makeCard(story));
+      }
+    });
+
+    const breakingStories = validStories.filter(
+      story => story.category === "Breaking News"
+    );
+
+    document.getElementById("breakingText").textContent =
+      breakingStories.length
+        ? breakingStories.map(s => s.title).join("  •  ")
+        : "CNA TV KENYA  •  KEEPING YOU INFORMED  •  FOLLOW THE LATEST DEVELOPMENTS";
+
+    document.getElementById("updatesText").textContent =
+      validStories.slice(0, 8).map(s => s.title).join("  •  ");
+
+  } catch (error) {
+    console.error("CNA TV news loading error:", error);
+    document.getElementById("latestGrid").textContent =
+      "News could not be loaded. Please refresh shortly.";
+  }
+}
+
+function setupBroadcast() {
+  const s = CNA_SETTINGS;
+
+  document.getElementById("facebookButton").href =
+    s.facebookLive || s.facebookPage;
+
+  document.getElementById("facebookPageButton").href =
+    s.facebookPage;
+
+  document.getElementById("footerFacebook").href =
+    s.facebookPage;
+
+  document.getElementById("youtubeButton").href =
+    s.youtubeLive || s.youtubeChannel;
+
+  document.getElementById("youtubeChannelButton").href =
+    s.youtubeChannel;
+
+  document.getElementById("footerYoutube").href =
+    s.youtubeChannel;
+
+  document.getElementById("libraryButton").href =
+    s.youtubeChannel;
+
+  if (s.youtubeVideoID.trim()) {
+    const player = document.getElementById("youtubePlayer");
+    const iframe = document.createElement("iframe");
+
+    iframe.src =
+      "https://www.youtube.com/embed/" +
+      encodeURIComponent(s.youtubeVideoID);
+
+    iframe.title = "CNA TV Live Broadcast";
+    iframe.allow =
+      "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+    iframe.allowFullscreen = true;
+
+    player.innerHTML = "";
+    player.appendChild(iframe);
+  }
+}
+
+document.getElementById("today").textContent =
+  new Date().toLocaleDateString("en-KE", {
+    weekday: "long",
+    year: "numeric",
+    month: "long",
+    day: "numeric"
+  });
+
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+
+setupBroadcast();
+loadNews();
 </html>

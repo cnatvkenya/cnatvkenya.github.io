@@ -1,0 +1,42 @@
+media:
+  input: media
+  output: /media
+
+content:
+  - name: news
+    label: News Stories
+    type: collection
+    path: news
+    format: yaml
+    filename: "{primary}.yml"
+    fields:
+      - name: title
+        label: Headline
+        type: string
+        required: true
+      - name: date
+        label: Publication Date
+        type: date
+      - name: category
+        label: Category
+        type: select
+        options:
+          values:
+            - Politics
+            - County Focus
+            - Business
+            - Explainers
+            - Breaking News
+            - General News
+      - name: summary
+        label: Story Summary
+        type: text
+      - name: image
+        label: Story Photograph
+        type: image
+      - name: body
+        label: Full Article
+        type: rich-text
+      - name: video
+        label: Video Link
+        type: string

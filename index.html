@@ -1,1 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CNA TV Kenya | Keeping You Informed</title>
+<meta name="description" content="CNA TV Kenya: news, politics, counties, business and explainers.">
 
+<style>
+:root{--navy:#10243a;--red:#d71920;--light:#f3f5f8;--ink:#202b38}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:var(--light);color:var(--ink);line-height:1.6}
+a{text-decoration:none;color:inherit}
+.top{background:var(--navy);color:white;padding:8px 5%;font-size:12px}
+.brand{background:white;display:flex;align-items:center;gap:15px;padding:15px 5%}
+.brand img{width:85px;height:75px;object-fit:contain}
+.brand h1{font-size:27px;color:var(--navy)}
+.brand p{font-size:12px;color:var(--red);font-weight:bold;letter-spacing:2px}
+nav{background:var(--navy);color:white;display:flex;gap:23px;padding:0 5%;overflow-x:auto;white-space:nowrap}
+nav a{padding:13px 0;font-size:13px;font-weight:bold}
+nav a:hover{color:#ff8585}
+.ticker{background:var(--red);color:white;padding:10px 5%;font-size:13px}
+.ticker strong{background:white;color:var(--red);padding:5px 8px;margin-right:9px}
+.container{width:90%;max-width:1200px;margin:25px auto}
+.heading{font-size:21px;color:var(--navy);border-left:5px solid var(--red);padding-left:11px;margin:30px 0 17px}
+.hero{background:linear-gradient(90deg,#10243a,#253f5d);color:white;padding:35px;min-height:310px;display:flex;flex-direction:column;justify-content:flex-end;border-radius:5px}
+.tag{color:#ff8585;font-size:11px;font-weight:bold;letter-spacing:1px}
+.hero h2{font-size:30px;line-height:1.3;margin:12px 0}
+.hero p{font-size:14px;color:#e2e8ef}
+.meta{font-size:11px;color:#9baabd;margin-top:10px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.card{background:white;border:1px solid #e1e5eb;border-radius:5px;overflow:hidden}
+.card img{width:100%;height:185px;object-fit:cover;background:#dce2e9}
+.card-body{padding:16px}
+.card h3{font-size:17px;color:var(--navy);line-height:1.4;margin:8px 0}
+.card p{font-size:13px;color:#596575}
+.read{display:inline-block;color:var(--red);font-size:12px;font-weight:bold;margin-top:12px;cursor:pointer}
+.full{display:none;border-top:1px solid #ddd;padding-top:10px;margin-top:12px;font-size:13px}
+.full.show{display:block}
+.panel{background:var(--navy);color:white;padding:28px;border-radius:5px}
+.panel p{color:#dce4ee;font-size:14px;margin-top:8px}
+.btn{display:inline-block;background:var(--red);color:white;padding:10px 17px;margin-top:15px;font-size:13px;font-weight:bold}
+.about{background:white;padding:25px;border:1px solid #e1e5eb;border-radius:5px}
+footer{background:var(--navy);color:white;padding:30px 5%;margin-top:40px}
+footer p{font-size:13px;color:#dce4ee;margin-top:8px}
+.footer-links{display:flex;flex-wrap:wrap;gap:18px;margin-top:15px;font-size:13px}
+@media(max-width:750px){
+ .grid{grid-template-columns:1fr}
+ .hero h2{font-size:24px}
+ .brand h1{font-size:22px}
+ .brand img{width:70px;height:65px}
+ .container{width:92%}
+}
+</style>
+</head>
+
+<body>
+<header>
+<div class="top">KENYA NEWS | POLITICS | BUSINESS | COUNTY AFFAIRS</div>
+<div class="brand">
+<img src="cna-logo.jpg" alt="CNA TV Kenya logo">
+<div><h1>CNA TV KENYA</h1><p>KEEPING YOU INFORMED</p></div>
+</div>
+<nav>
+<a href="#home">HOME</a>
+<a href="#latest">LATEST NEWS</a>
+<a href="#politics">POLITICS</a>
+<a href="#counties">COUNTIES</a>
+<a href="#business">BUSINESS</a>
+<a href="#explainers">EXPLAINERS</a>
+<a href="#bulletin">VIDEO BULLETIN</a>
+<a href="#about">ABOUT</a>
+</nav>
+</header>
+
+<div class="ticker"><strong>NEWS UPDATE</strong><span id="tickerText">CNA TV Kenya — Keeping You Informed.</span></div>
+
+<main class="container" id="home">
+<h2 class="heading">TOP STORY</h2>
+<section class="hero">
+<span class="tag">POLITICAL LENS</span>
+<h2>Uhuru urges new political team to build partnerships with like-minded parties</h2>
+<p>“No single party can carry the hopes of a nation alone; lazima tutembee pamoja na wenzetu.”</p>
+<div class="meta">CNA TV NEWS DESK</div>
+</section>
+
+<section id="latest">
+<h2 class="heading">LATEST NEWS</h2>
+<div class="grid" id="latestGrid"></div>
+</section>
+
+<section id="politics">
+<h2 class="heading">POLITICAL LENS</h2>
+<div class="grid" id="politicsGrid"></div>
+</section>
+
+<section id="counties">
+<h2 class="heading">COUNTY FOCUS</h2>
+<div class="grid" id="countiesGrid"></div>
+</section>
+
+<section id="business">
+<h2 class="heading">BUSINESS & ECONOMY</h2>
+<div class="grid" id="businessGrid"></div>
+</section>
+
+<section id="explainers">
+<h2 class="heading">CNA TV EXPLAINERS</h2>
+<div class="grid" id="explainerGrid"></div>
+</section>
+
+<section id="bulletin">
+<h2 class="heading">CNA TV VIDEO BULLETIN</h2>
+<div class="panel">
+<h2>WATCH CNA TV</h2>
+<p>News bulletins, interviews, political analysis and special reports.</p>
+<a class="btn" href="https://www.youtube.com/" target="_blank" rel="noopener">WATCH VIDEO BULLETINS</a>
+<p>Replace this link with your official CNA TV video link.</p>
+</div>
+</section>
+
+<section id="about">
+<h2 class="heading">ABOUT CNA TV KENYA</h2>
+<div class="about">
+<h2>Keeping You Informed</h2>
+<p>CNA TV Kenya is a digital news platform covering politics, current affairs, county developments, business, public policy and issues shaping Kenya.</p>
+<p>Our mission is to inform, explain and give audiences a closer look at the issues that matter.</p>
+</div>
+</section>
+</main>
+
+<footer>
+<h2>CNA TV KENYA</h2>
+<p>Keeping You Informed</p>
+<div class="footer-links">
+<a href="#home">Home</a><a href="#latest">Latest News</a>
+<a href="#politics">Politics</a><a href="#counties">Counties</a>
+<a href="#about">About</a>
+<a href="https://www.facebook.com/" target="_blank">Facebook</a>
+<a href="https://www.youtube.com/" target="_blank">YouTube</a>
+</div>
+<p>© <span id="year"></span> CNA TV Kenya. All rights reserved.</p>
+</footer>
+
+<script>
+const stories=[
+{
+section:"latestGrid",category:"YOUTH",
+title:"Excitement as Babu Owino arrives at youth empowerment event in Machakos",
+summary:"Ululations and excitement greet the legislator at the youth empowerment programme.",
+image:"https://images.unsplash.com/photo-1523580494863-6f3031224c94?w=900",
+body:"Babu Owino received an enthusiastic welcome as he arrived at a youth empowerment programme in Machakos County. The event brought attention to youth engagement and empowerment."
+},
+{
+section:"politicsGrid",category:"POLITICS",
+title:"Orengo's LDP joins Ukombozi Alliance amid opposition reorganization",
+summary:"Political realignments and coalition discussions continue to shape the national political conversation.",
+image:"https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?w=900",
+body:"The reported move by Orengo's Liberal Democratic Party to join the Ukombozi Alliance comes amid wider discussions on political cooperation and opposition reorganization. Add confirmed details before publication."
+},
+{
+section:"countiesGrid",category:"COUNTY FOCUS",
+title:"Magwanga speaks on Homa Bay governance and employee welfare",
+summary:"County governance and the welfare of employees take centre stage.",
+image:"https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=900",
+body:"Hon. Joseph Magwanga has spoken on the state of governance in Homa Bay County and issues affecting the welfare of county employees. The discussion puts public service delivery and county administration in focus."
+},
+{
+section:"businessGrid",category:"BUSINESS & ECONOMY",
+title:"Understanding Kenya's inflation and public debt",
+summary:"A closer look at two economic indicators that shape national debate.",
+image:"https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=900",
+body:"Inflation measures changes in the prices of goods and services over time. Public debt refers to the money owed by government. Comparing administrations requires consistent official data and comparable reporting periods."
+},
+{
+section:"explainerGrid",category:"DATA EXPLAINER",
+title:"How to compare Kenya's public debt across three administrations",
+summary:"Understanding debt totals, debt-to-GDP ratios and interest payments.",
+image:"https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=900",
+body:"A meaningful comparison should consider total public debt, debt as a share of GDP, annual borrowing and interest payments. Every figure should be accompanied by its source and reporting date."
+}
+];
+
+function renderStories(){
+ stories.forEach((s,i)=>{
+  const target=document.getElementById(s.section);
+  const card=document.createElement("article");
+  card.className="card";
+  const img=document.createElement("img");
+  img.src=s.image;
+  img.alt=s.title;
+  img.loading="lazy";
+  img.onerror=()=>{img.style.display="none"};
+  const body=document.createElement("div");
+  body.className="card-body";
+  const category=document.createElement("span");
+  category.className="tag";
+  category.textContent=s.category;
+  const title=document.createElement("h3");
+  title.textContent=s.title;
+  const summary=document.createElement("p");
+  summary.textContent=s.summary;
+  const meta=document.createElement("div");
+  meta.className="meta";
+  meta.textContent="CNA TV NEWS DESK";
+  const link=document.createElement("a");
+  link.className="read";
+  link.href="#";
+  link.textContent="READ FULL STORY +";
+  const full=document.createElement("div");
+  full.className="full";
+  full.textContent=s.body;
+  link.addEventListener("click",e=>{
+   e.preventDefault();
+   full.classList.toggle("show");
+   link.textContent=full.classList.contains("show")?"CLOSE STORY −":"READ FULL STORY +";
+  });
+  body.append(category,title,summary,meta,link,full);
+  card.append(img,body);
+  target.appendChild(card);
+ });
+}
+
+document.getElementById("year").textContent=new Date().getFullYear();
+const headlines=[
+"CNA TV Kenya — Keeping You Informed.",
+"Political Lens: Following Kenya's changing political landscape.",
+"County Focus: Reporting on governance and public service delivery.",
+"CNA TV Explainers: Making important issues easier to understand."
+];
+let tickerIndex=0;
+setInterval(()=>{
+ tickerIndex=(tickerIndex+1)%headlines.length;
+ document.getElementById("tickerText").textContent=headlines[tickerIndex];
+},5000);
+renderStories();
+</script>
+</body>
+</html>

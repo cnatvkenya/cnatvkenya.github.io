@@ -2,238 +2,729 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10243a">
 <title>CNA TV Kenya | Keeping You Informed</title>
-<meta name="description" content="CNA TV Kenya: news, politics, counties, business and explainers.">
+<meta name="description" content="CNA TV Kenya - Breaking news, politics, county affairs, business and live broadcasts.">
 
 <style>
-:root{--navy:#10243a;--red:#d71920;--light:#f3f5f8;--ink:#202b38}
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;background:var(--light);color:var(--ink);line-height:1.6}
-a{text-decoration:none;color:inherit}
-.top{background:var(--navy);color:white;padding:8px 5%;font-size:12px}
-.brand{background:white;display:flex;align-items:center;gap:15px;padding:15px 5%}
-.brand img{width:85px;height:75px;object-fit:contain}
-.brand h1{font-size:27px;color:var(--navy)}
-.brand p{font-size:12px;color:var(--red);font-weight:bold;letter-spacing:2px}
-nav{background:var(--navy);color:white;display:flex;gap:23px;padding:0 5%;overflow-x:auto;white-space:nowrap}
-nav a{padding:13px 0;font-size:13px;font-weight:bold}
-nav a:hover{color:#ff8585}
-.ticker{background:var(--red);color:white;padding:10px 5%;font-size:13px}
-.ticker strong{background:white;color:var(--red);padding:5px 8px;margin-right:9px}
-.container{width:90%;max-width:1200px;margin:25px auto}
-.heading{font-size:21px;color:var(--navy);border-left:5px solid var(--red);padding-left:11px;margin:30px 0 17px}
-.hero{background:linear-gradient(90deg,#10243a,#253f5d);color:white;padding:35px;min-height:310px;display:flex;flex-direction:column;justify-content:flex-end;border-radius:5px}
-.tag{color:#ff8585;font-size:11px;font-weight:bold;letter-spacing:1px}
-.hero h2{font-size:30px;line-height:1.3;margin:12px 0}
-.hero p{font-size:14px;color:#e2e8ef}
-.meta{font-size:11px;color:#9baabd;margin-top:10px}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.card{background:white;border:1px solid #e1e5eb;border-radius:5px;overflow:hidden}
-.card img{width:100%;height:185px;object-fit:cover;background:#dce2e9}
-.card-body{padding:16px}
-.card h3{font-size:17px;color:var(--navy);line-height:1.4;margin:8px 0}
-.card p{font-size:13px;color:#596575}
-.read{display:inline-block;color:var(--red);font-size:12px;font-weight:bold;margin-top:12px;cursor:pointer}
-.full{display:none;border-top:1px solid #ddd;padding-top:10px;margin-top:12px;font-size:13px}
-.full.show{display:block}
-.panel{background:var(--navy);color:white;padding:28px;border-radius:5px}
-.panel p{color:#dce4ee;font-size:14px;margin-top:8px}
-.btn{display:inline-block;background:var(--red);color:white;padding:10px 17px;margin-top:15px;font-size:13px;font-weight:bold}
-.about{background:white;padding:25px;border:1px solid #e1e5eb;border-radius:5px}
-footer{background:var(--navy);color:white;padding:30px 5%;margin-top:40px}
-footer p{font-size:13px;color:#dce4ee;margin-top:8px}
-.footer-links{display:flex;flex-wrap:wrap;gap:18px;margin-top:15px;font-size:13px}
-@media(max-width:750px){
- .grid{grid-template-columns:1fr}
- .hero h2{font-size:24px}
- .brand h1{font-size:22px}
- .brand img{width:70px;height:65px}
- .container{width:92%}
+:root {
+  --navy:#10243a;
+  --navy2:#193852;
+  --red:#d71920;
+  --white:#fff;
+  --light:#f2f4f7;
+  --grey:#687585;
+  --border:#e1e5eb;
+}
+
+* {box-sizing:border-box;margin:0;padding:0}
+html {scroll-behavior:smooth}
+body {
+  font-family:Arial,Helvetica,sans-serif;
+  background:var(--light);
+  color:#202b38;
+  line-height:1.6;
+}
+a {text-decoration:none;color:inherit}
+button {font:inherit;cursor:pointer}
+
+.top-strip {
+  background:#091827;
+  color:#dce5ef;
+  padding:7px 5%;
+  font-size:11px;
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+}
+
+.brand {
+  background:white;
+  padding:13px 5%;
+  display:flex;
+  align-items:center;
+  gap:15px;
+}
+
+.brand img {
+  width:100px;
+  height:80px;
+  object-fit:contain;
+}
+
+.brand h1 {
+  color:var(--navy);
+  font-size:29px;
+  line-height:1.2;
+  letter-spacing:1px;
+}
+
+.brand p {
+  color:var(--red);
+  font-weight:bold;
+  font-size:12px;
+  letter-spacing:2px;
+}
+
+.brand-right {
+  margin-left:auto;
+  text-align:right;
+  color:var(--navy);
+  font-size:12px;
+}
+
+.live-dot {
+  display:inline-block;
+  width:9px;
+  height:9px;
+  background:var(--red);
+  border-radius:50%;
+  margin-right:5px;
+}
+
+nav {
+  background:var(--navy);
+  color:white;
+  display:flex;
+  gap:24px;
+  padding:0 5%;
+  overflow-x:auto;
+  white-space:nowrap;
+}
+
+nav a {
+  padding:14px 0;
+  font-size:12px;
+  font-weight:bold;
+}
+
+nav a:hover {color:#ff7777}
+
+.ticker {
+  display:flex;
+  align-items:center;
+  overflow:hidden;
+  min-height:38px;
+  color:white;
+  font-size:12px;
+}
+
+.ticker-label {
+  padding:9px 13px;
+  font-weight:bold;
+  white-space:nowrap;
+  z-index:1;
+}
+
+.breaking .ticker-label {background:var(--red)}
+.updates .ticker-label {background:var(--navy)}
+
+.ticker-track {
+  overflow:hidden;
+  flex:1;
+  white-space:nowrap;
+  background:#293d51;
+  padding:9px 0;
+}
+
+.ticker-content {
+  display:inline-block;
+  padding-left:100%;
+  animation:scroll 30s linear infinite;
+}
+
+.updates .ticker-track {background:#e4e9ef;color:var(--navy)}
+
+@keyframes scroll {
+  from {transform:translateX(0)}
+  to {transform:translateX(-100%)}
+}
+
+.container {
+  width:90%;
+  max-width:1200px;
+  margin:25px auto;
+}
+
+.section-title {
+  color:var(--navy);
+  border-left:5px solid var(--red);
+  padding-left:12px;
+  margin:32px 0 17px;
+  font-size:21px;
+  text-transform:uppercase;
+}
+
+.section-subtitle {
+  color:var(--grey);
+  font-size:13px;
+  margin-top:-12px;
+  margin-bottom:15px;
+}
+
+.hero {
+  background:linear-gradient(110deg,#10243a,#294a68);
+  color:white;
+  padding:35px;
+  border-radius:5px;
+  min-height:300px;
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-end;
+}
+
+.category {
+  color:var(--red);
+  font-size:11px;
+  font-weight:bold;
+  letter-spacing:1px;
+  text-transform:uppercase;
+}
+
+.hero .category {color:#ff8c8c}
+
+.hero h2 {
+  font-size:30px;
+  line-height:1.3;
+  margin:12px 0;
+  max-width:800px;
+}
+
+.hero p {color:#e2e8ef;font-size:14px}
+
+.meta {color:#929eae;font-size:11px;margin-top:10px}
+
+.button {
+  display:inline-block;
+  padding:11px 18px;
+  background:var(--red);
+  color:white;
+  font-weight:bold;
+  font-size:12px;
+  border:0;
+  border-radius:3px;
+  margin-top:15px;
+}
+
+.button:hover {background:#a90f16}
+
+.live-section {
+  background:#091827;
+  color:white;
+  padding:23px;
+  border-radius:6px;
+}
+
+.live-header {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-bottom:16px;
+}
+
+.live-header h2 {font-size:23px}
+
+.on-air {
+  background:var(--red);
+  padding:5px 12px;
+  font-size:11px;
+  font-weight:bold;
+  border-radius:3px;
+}
+
+.video-frame {
+  width:100%;
+  aspect-ratio:16/9;
+  background:#172c40;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:20px;
+  border:1px solid #40536a;
+}
+
+.video-frame iframe {
+  width:100%;
+  height:100%;
+  border:0;
+}
+
+.video-placeholder h3 {
+  font-size:23px;
+  margin:10px 0;
+}
+
+.video-placeholder p {font-size:13px;color:#c7d2df}
+
+.live-buttons {
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-top:16px;
+}
+
+.facebook {background:#1877f2}
+.youtube {background:#cc0000}
+
+.platform-grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:18px;
+  margin-top:18px;
+}
+
+.platform {
+  background:white;
+  border:1px solid var(--border);
+  padding:20px;
+  border-radius:5px;
+  color:var(--navy);
+}
+
+.platform p {font-size:13px;color:var(--grey);margin-top:5px}
+
+.news-grid {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:18px;
+}
+
+.news-card {
+  background:white;
+  border:1px solid var(--border);
+  border-radius:5px;
+  overflow:hidden;
+}
+
+.news-card img {
+  width:100%;
+  height:185px;
+  object-fit:cover;
+  background:#dce2e9;
+}
+
+.news-body {padding:16px}
+
+.news-card h3 {
+  font-size:17px;
+  color:var(--navy);
+  line-height:1.4;
+  margin:8px 0;
+}
+
+.news-card p {font-size:13px;color:#596575}
+
+.read-more {
+  display:inline-block;
+  margin-top:12px;
+  font-size:12px;
+  color:var(--red);
+  font-weight:bold;
+  cursor:pointer;
+  background:none;
+  border:0;
+}
+
+.full-story {
+  display:none;
+  border-top:1px solid var(--border);
+  padding-top:12px;
+  margin-top:12px;
+  font-size:13px;
+}
+
+.full-story.show {display:block}
+
+.video-library {
+  background:var(--navy);
+  color:white;
+  padding:26px;
+  border-radius:5px;
+}
+
+.video-library p {font-size:14px;color:#dce5ef}
+
+.about {
+  background:white;
+  border:1px solid var(--border);
+  padding:25px;
+  border-radius:5px;
+}
+
+.about p {font-size:14px;margin-top:8px}
+
+footer {
+  background:#091827;
+  color:white;
+  padding:32px 5%;
+  margin-top:40px;
+}
+
+footer p {font-size:13px;color:#d0dbe7;margin-top:7px}
+
+.footer-links {
+  display:flex;
+  flex-wrap:wrap;
+  gap:18px;
+  margin-top:15px;
+  font-size:13px;
+}
+
+footer a:hover {color:#ff7777}
+
+@media(max-width:750px) {
+  .top-strip {font-size:9px}
+  .brand h1 {font-size:21px}
+  .brand img {width:70px;height:65px}
+  .brand-right {display:none}
+  .container {width:93%}
+  .hero {padding:24px;min-height:260px}
+  .hero h2 {font-size:24px}
+  .news-grid {grid-template-columns:1fr}
+  .platform-grid {grid-template-columns:1fr}
+  .news-card img {height:210px}
+  .live-section {padding:15px}
 }
 </style>
 </head>
 
 <body>
+
 <header>
-<div class="top">KENYA NEWS | POLITICS | BUSINESS | COUNTY AFFAIRS</div>
-<div class="brand">
-<img src="logo.jpg" alt="CNA TV Kenya logo">
-<div><h1>CNA TV KENYA</h1><p>KEEPING YOU INFORMED</p></div>
-</div>
-<nav>
-<a href="#home">HOME</a>
-<a href="#latest">LATEST NEWS</a>
-<a href="#politics">POLITICS</a>
-<a href="#counties">COUNTIES</a>
-<a href="#business">BUSINESS</a>
-<a href="#explainers">EXPLAINERS</a>
-<a href="#bulletin">VIDEO BULLETIN</a>
-<a href="#about">ABOUT</a>
-</nav>
+  <div class="top-strip">
+    <span>KENYA'S DIGITAL NEWSROOM</span>
+    <span id="today"></span>
+  </div>
+
+  <div class="brand">
+    <img src="logo.jpeg" alt="CNA TV Kenya Logo">
+    <div>
+      <h1>CNA TV KENYA</h1>
+      <p>KEEPING YOU INFORMED</p>
+    </div>
+    <div class="brand-right">
+      <span class="live-dot"></span>NEWS • ANALYSIS • CURRENT AFFAIRS
+    </div>
+  </div>
+
+  <nav>
+    <a href="#home">HOME</a>
+    <a href="#live">WATCH LIVE</a>
+    <a href="#latest">LATEST NEWS</a>
+    <a href="#politics">POLITICAL LENS</a>
+    <a href="#counties">COUNTIES</a>
+    <a href="#business">BUSINESS</a>
+    <a href="#explainers">EXPLAINERS</a>
+    <a href="#videos">VIDEO LIBRARY</a>
+    <a href="#about">ABOUT US</a>
+  </nav>
 </header>
 
-<div class="ticker"><strong>NEWS UPDATE</strong><span id="tickerText">CNA TV Kenya — Keeping You Informed.</span></div>
+<!-- RED BREAKING NEWS TICKER -->
+<div class="ticker breaking">
+  <div class="ticker-label">BREAKING NEWS</div>
+  <div class="ticker-track">
+    <div class="ticker-content" id="breakingText">
+      CNA TV KENYA | Keeping you informed | Follow the latest developments across Kenya.
+    </div>
+  </div>
+</div>
+
+<!-- BLUE SECOND NEWS TICKER -->
+<div class="ticker updates">
+  <div class="ticker-label">NEWS UPDATES</div>
+  <div class="ticker-track">
+    <div class="ticker-content" id="updatesText">
+      POLITICAL LENS | COUNTY FOCUS | BUSINESS AND ECONOMY | CNA TV EXPLAINERS
+    </div>
+  </div>
+</div>
 
 <main class="container" id="home">
-<h2 class="heading">TOP STORY</h2>
-<section class="hero">
-<span class="tag">POLITICAL LENS</span>
-<h2>Uhuru urges new political team to build partnerships with like-minded parties</h2>
-<p>“No single party can carry the hopes of a nation alone; lazima tutembee pamoja na wenzetu.”</p>
-<div class="meta">CNA TV NEWS DESK</div>
-</section>
 
-<section id="latest">
-<h2 class="heading">LATEST NEWS</h2>
-<div class="grid" id="latestGrid"></div>
-</section>
+  <!-- FEATURED STORY -->
+  <h2 class="section-title">Top Story</h2>
 
-<section id="politics">
-<h2 class="heading">POLITICAL LENS</h2>
-<div class="grid" id="politicsGrid"></div>
-</section>
+  <section class="hero">
+    <span class="category">Political Lens</span>
+    <h2>Uhuru urges new political team to seek partnerships with like-minded parties</h2>
+    <p>“No single party can carry the hopes of a nation alone; lazima tutembee pamoja na wenzetu.”</p>
+    <div class="meta">CNA TV NEWS DESK</div>
+  </section>
 
-<section id="counties">
-<h2 class="heading">COUNTY FOCUS</h2>
-<div class="grid" id="countiesGrid"></div>
-</section>
+  <!-- LIVE BROADCAST -->
+  <section id="live">
+    <h2 class="section-title">CNA TV Live Broadcast</h2>
 
-<section id="business">
-<h2 class="heading">BUSINESS & ECONOMY</h2>
-<div class="grid" id="businessGrid"></div>
-</section>
+    <div class="live-section">
+      <div class="live-header">
+        <h2>WATCH CNA TV LIVE</h2>
+        <span class="on-air">LIVE NEWS</span>
+      </div>
 
-<section id="explainers">
-<h2 class="heading">CNA TV EXPLAINERS</h2>
-<div class="grid" id="explainerGrid"></div>
-</section>
+      <div class="video-frame" id="youtubePlayer">
+        <div class="video-placeholder">
+          <h3>CNA TV LIVE</h3>
+          <p>Your live YouTube broadcast will appear here.</p>
+          <p>Connect your YouTube Live video ID in the website settings below.</p>
+        </div>
+      </div>
 
-<section id="bulletin">
-<h2 class="heading">CNA TV VIDEO BULLETIN</h2>
-<div class="panel">
-<h2>WATCH CNA TV</h2>
-<p>News bulletins, interviews, political analysis and special reports.</p>
-<a class="btn" href="https://www.youtube.com/" target="_blank" rel="noopener">WATCH VIDEO BULLETINS</a>
-<p>Replace this link with your official CNA TV video link.</p>
-</div>
-</section>
+      <div class="live-buttons">
+        <a class="button youtube" id="youtubeButton" href="https://www.youtube.com/" target="_blank" rel="noopener">WATCH ON YOUTUBE</a>
+        <a class="button facebook" id="facebookButton" href="https://www.facebook.com/" target="_blank" rel="noopener">WATCH ON FACEBOOK</a>
+      </div>
 
-<section id="about">
-<h2 class="heading">ABOUT CNA TV KENYA</h2>
-<div class="about">
-<h2>Keeping You Informed</h2>
-<p>CNA TV Kenya is a digital news platform covering politics, current affairs, county developments, business, public policy and issues shaping Kenya.</p>
-<p>Our mission is to inform, explain and give audiences a closer look at the issues that matter.</p>
-</div>
-</section>
+      <div class="platform-grid">
+        <div class="platform">
+          <h3>YouTube Live</h3>
+          <p>Watch CNA TV bulletins and live broadcasts on YouTube.</p>
+          <a class="button youtube" id="youtubeChannelButton" href="https://www.youtube.com/" target="_blank" rel="noopener">VISIT YOUTUBE CHANNEL</a>
+        </div>
+
+        <div class="platform">
+          <h3>Facebook Live</h3>
+          <p>Follow our Facebook broadcasts, updates and audience discussions.</p>
+          <a class="button facebook" id="facebookPageButton" href="https://www.facebook.com/" target="_blank" rel="noopener">VISIT FACEBOOK PAGE</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LATEST STORIES -->
+  <section id="latest">
+    <h2 class="section-title">Latest News</h2>
+    <div class="news-grid" id="latestGrid"></div>
+  </section>
+
+  <!-- POLITICS -->
+  <section id="politics">
+    <h2 class="section-title">Political Lens</h2>
+    <div class="news-grid" id="politicsGrid"></div>
+  </section>
+
+  <!-- COUNTIES -->
+  <section id="counties">
+    <h2 class="section-title">County Focus</h2>
+    <div class="news-grid" id="countiesGrid"></div>
+  </section>
+
+  <!-- BUSINESS -->
+  <section id="business">
+    <h2 class="section-title">Business & Economy</h2>
+    <div class="news-grid" id="businessGrid"></div>
+  </section>
+
+  <!-- EXPLAINERS -->
+  <section id="explainers">
+    <h2 class="section-title">CNA TV Explainers</h2>
+    <div class="news-grid" id="explainerGrid"></div>
+  </section>
+
+  <!-- VIDEO LIBRARY -->
+  <section id="videos">
+    <h2 class="section-title">CNA TV Video Library</h2>
+    <div class="video-library">
+      <h2>Stories beyond the headlines</h2>
+      <p>Explore CNA TV interviews, news bulletins, political analysis and special reports.</p>
+      <a class="button youtube" id="libraryButton" href="https://www.youtube.com/" target="_blank" rel="noopener">EXPLORE OUR VIDEOS</a>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <h2 class="section-title">About CNA TV Kenya</h2>
+    <div class="about">
+      <h2>CNA TV KENYA</h2>
+      <p><strong>Keeping You Informed.</strong></p>
+      <p>CNA TV Kenya is a digital news platform covering politics, current affairs, county developments, business, public policy and issues shaping Kenya.</p>
+      <p>Our mission is to inform, explain and give audiences a closer look at the issues that matter.</p>
+    </div>
+  </section>
+
 </main>
 
 <footer>
-<h2>CNA TV KENYA</h2>
-<p>Keeping You Informed</p>
-<div class="footer-links">
-<a href="#home">Home</a><a href="#latest">Latest News</a>
-<a href="#politics">Politics</a><a href="#counties">Counties</a>
-<a href="#about">About</a>
-<a href="https://www.facebook.com/" target="_blank">Facebook</a>
-<a href="https://www.youtube.com/" target="_blank">YouTube</a>
-</div>
-<p>© <span id="year"></span> CNA TV Kenya. All rights reserved.</p>
+  <h2>CNA TV KENYA</h2>
+  <p>KEEPING YOU INFORMED</p>
+  <div class="footer-links">
+    <a href="#home">Home</a>
+    <a href="#live">Watch Live</a>
+    <a href="#latest">Latest News</a>
+    <a href="#politics">Politics</a>
+    <a href="#counties">Counties</a>
+    <a href="#about">About</a>
+    <a id="footerFacebook" href="https://www.facebook.com/" target="_blank" rel="noopener">Facebook</a>
+    <a id="footerYoutube" href="https://www.youtube.com/" target="_blank" rel="noopener">YouTube</a>
+  </div>
+  <p>© <span id="year"></span> CNA TV Kenya. All rights reserved.</p>
 </footer>
 
 <script>
-const stories=[
+/* ==========================================
+   CNA TV WEBSITE SETTINGS
+   ADD YOUR REAL SOCIAL AND LIVE LINKS HERE
+========================================== */
+
+const CNA_SETTINGS = {
+  facebookPage: "https://www.facebook.com/",
+  facebookLive: "",
+  youtubeChannel: "https://www.youtube.com/",
+  youtubeLive: "",
+  youtubeVideoID: ""
+};
+
+/* ==========================================
+   NEWS STORIES
+   Add new stories to this list as needed.
+========================================== */
+
+const stories = [
 {
-section:"latestGrid",category:"YOUTH",
-title:"Excitement as Babu Owino arrives at youth empowerment event in Machakos",
-summary:"Ululations and excitement greet the legislator at the youth empowerment programme.",
-image:"https://images.unsplash.com/photo-1523580494863-6f3031224c94?w=900",
-body:"Babu Owino received an enthusiastic welcome as he arrived at a youth empowerment programme in Machakos County. The event brought attention to youth engagement and empowerment."
+ section:"latestGrid",
+ category:"YOUTH",
+ title:"Excitement as Babu Owino arrives at youth empowerment event in Machakos",
+ summary:"Ululations and excitement greet the legislator at the youth empowerment programme.",
+ image:"https://images.unsplash.com/photo-1523580494863-6f3031224c94?w=900",
+ body:"Babu Owino received an enthusiastic welcome as he arrived at a youth empowerment programme in Machakos County. The reception brought attention to youth engagement and empowerment."
 },
 {
-section:"politicsGrid",category:"POLITICS",
-title:"Orengo's LDP joins Ukombozi Alliance amid opposition reorganization",
-summary:"Political realignments and coalition discussions continue to shape the national political conversation.",
-image:"https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?w=900",
-body:"The reported move by Orengo's Liberal Democratic Party to join the Ukombozi Alliance comes amid wider discussions on political cooperation and opposition reorganization. Add confirmed details before publication."
+ section:"politicsGrid",
+ category:"POLITICAL LENS",
+ title:"Orengo's LDP joins Ukombozi Alliance amid opposition reorganization",
+ summary:"Political realignments and coalition discussions continue to shape the national political conversation.",
+ image:"https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?w=900",
+ body:"The reported move by Orengo's Liberal Democratic Party to join the Ukombozi Alliance comes amid wider discussions on political cooperation and opposition reorganization. Add confirmed details before publication."
 },
 {
-section:"countiesGrid",category:"COUNTY FOCUS",
-title:"Magwanga speaks on Homa Bay governance and employee welfare",
-summary:"County governance and the welfare of employees take centre stage.",
-image:"https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=900",
-body:"Hon. Joseph Magwanga has spoken on the state of governance in Homa Bay County and issues affecting the welfare of county employees. The discussion puts public service delivery and county administration in focus."
+ section:"countiesGrid",
+ category:"COUNTY FOCUS",
+ title:"Magwanga speaks on Homa Bay governance and employee welfare",
+ summary:"County governance and the welfare of employees take centre stage.",
+ image:"https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=900",
+ body:"Hon. Joseph Magwanga has spoken on the state of governance in Homa Bay County and issues affecting the welfare of county employees. The discussion puts public service delivery and county administration in focus."
 },
 {
-section:"businessGrid",category:"BUSINESS & ECONOMY",
-title:"Understanding Kenya's inflation and public debt",
-summary:"A closer look at two economic indicators that shape national debate.",
-image:"https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=900",
-body:"Inflation measures changes in the prices of goods and services over time. Public debt refers to the money owed by government. Comparing administrations requires consistent official data and comparable reporting periods."
+ section:"businessGrid",
+ category:"BUSINESS & ECONOMY",
+ title:"Understanding Kenya's inflation and public debt",
+ summary:"A closer look at two economic indicators shaping the national debate.",
+ image:"https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=900",
+ body:"Inflation measures changes in the prices of goods and services over time. Public debt reflects government borrowing obligations. Comparing administrations requires consistent official data and comparable reporting periods."
 },
 {
-section:"explainerGrid",category:"DATA EXPLAINER",
-title:"How to compare Kenya's public debt across three administrations",
-summary:"Understanding debt totals, debt-to-GDP ratios and interest payments.",
-image:"https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=900",
-body:"A meaningful comparison should consider total public debt, debt as a share of GDP, annual borrowing and interest payments. Every figure should be accompanied by its source and reporting date."
+ section:"explainerGrid",
+ category:"DATA EXPLAINER",
+ title:"How to compare Kenya's public debt across three administrations",
+ summary:"Understanding debt totals, debt-to-GDP ratios and interest payments.",
+ image:"https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=900",
+ body:"A meaningful comparison should consider total public debt, debt as a share of GDP, annual borrowing and interest payments. Every figure should be accompanied by its source and reporting date."
 }
 ];
 
-function renderStories(){
- stories.forEach((s,i)=>{
-  const target=document.getElementById(s.section);
-  const card=document.createElement("article");
-  card.className="card";
-  const img=document.createElement("img");
-  img.src=s.image;
-  img.alt=s.title;
-  img.loading="lazy";
-  img.onerror=()=>{img.style.display="none"};
-  const body=document.createElement("div");
-  body.className="card-body";
-  const category=document.createElement("span");
-  category.className="tag";
-  category.textContent=s.category;
-  const title=document.createElement("h3");
-  title.textContent=s.title;
-  const summary=document.createElement("p");
-  summary.textContent=s.summary;
-  const meta=document.createElement("div");
-  meta.className="meta";
-  meta.textContent="CNA TV NEWS DESK";
-  const link=document.createElement("a");
-  link.className="read";
-  link.href="#";
-  link.textContent="READ FULL STORY +";
-  const full=document.createElement("div");
-  full.className="full";
-  full.textContent=s.body;
-  link.addEventListener("click",e=>{
-   e.preventDefault();
-   full.classList.toggle("show");
-   link.textContent=full.classList.contains("show")?"CLOSE STORY −":"READ FULL STORY +";
+/* RENDER NEWS CARDS */
+
+function renderStories() {
+  stories.forEach((story,index) => {
+    const target=document.getElementById(story.section);
+    if(!target) return;
+
+    const card=document.createElement("article");
+    card.className="news-card";
+
+    const img=document.createElement("img");
+    img.src=story.image;
+    img.alt=story.title;
+    img.loading="lazy";
+    img.onerror=()=>img.style.display="none";
+
+    const body=document.createElement("div");
+    body.className="news-body";
+
+    const category=document.createElement("span");
+    category.className="category";
+    category.textContent=story.category;
+
+    const title=document.createElement("h3");
+    title.textContent=story.title;
+
+    const summary=document.createElement("p");
+    summary.textContent=story.summary;
+
+    const meta=document.createElement("div");
+    meta.className="meta";
+    meta.textContent="CNA TV NEWS DESK";
+
+    const button=document.createElement("button");
+    button.className="read-more";
+    button.textContent="READ FULL STORY +";
+
+    const full=document.createElement("div");
+    full.className="full-story";
+    full.textContent=story.body;
+
+    button.addEventListener("click",()=>{
+      full.classList.toggle("show");
+      button.textContent=full.classList.contains("show")
+        ?"CLOSE STORY −"
+        :"READ FULL STORY +";
+    });
+
+    body.append(category,title,summary,meta,button,full);
+    card.append(img,body);
+    target.appendChild(card);
   });
-  body.append(category,title,summary,meta,link,full);
-  card.append(img,body);
-  target.appendChild(card);
- });
 }
+
+/* CONNECT SOCIAL MEDIA LINKS */
+
+function setupBroadcast() {
+  const s=CNA_SETTINGS;
+
+  document.getElementById("facebookButton").href=s.facebookLive || s.facebookPage;
+  document.getElementById("facebookPageButton").href=s.facebookPage;
+  document.getElementById("footerFacebook").href=s.facebookPage;
+
+  document.getElementById("youtubeButton").href=s.youtubeLive || s.youtubeChannel;
+  document.getElementById("youtubeChannelButton").href=s.youtubeChannel;
+  document.getElementById("footerYoutube").href=s.youtubeChannel;
+  document.getElementById("libraryButton").href=s.youtubeChannel;
+
+  if(s.youtubeVideoID.trim()) {
+    const player=document.getElementById("youtubePlayer");
+    const iframe=document.createElement("iframe");
+    iframe.src="https://www.youtube.com/embed/"+encodeURIComponent(s.youtubeVideoID)+"?autoplay=0";
+    iframe.title="CNA TV Live YouTube Broadcast";
+    iframe.allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+    iframe.allowFullscreen=true;
+    player.innerHTML="";
+    player.appendChild(iframe);
+  }
+}
+
+/* DATE AND TICKERS */
+
+document.getElementById("today").textContent=
+  new Date().toLocaleDateString("en-KE",{
+    weekday:"long",year:"numeric",month:"long",day:"numeric"
+  });
 
 document.getElementById("year").textContent=new Date().getFullYear();
-const headlines=[
-"CNA TV Kenya — Keeping You Informed.",
-"Political Lens: Following Kenya's changing political landscape.",
-"County Focus: Reporting on governance and public service delivery.",
-"CNA TV Explainers: Making important issues easier to understand."
-];
-let tickerIndex=0;
-setInterval(()=>{
- tickerIndex=(tickerIndex+1)%headlines.length;
- document.getElementById("tickerText").textContent=headlines[tickerIndex];
-},5000);
+
+document.getElementById("breakingText").textContent=
+  "CNA TV KENYA  •  BREAKING NEWS  •  POLITICAL LENS  •  COUNTY FOCUS  •  BUSINESS AND ECONOMY  •  KEEPING YOU INFORMED";
+
+document.getElementById("updatesText").textContent=
+  "LATEST HEADLINES  •  INTERVIEWS  •  NEWS BULLETINS  •  SPECIAL REPORTS  •  CNA TV EXPLAINERS  •  KENYA NEWS";
+
 renderStories();
+setupBroadcast();
 </script>
+
 </body>
 </html>
